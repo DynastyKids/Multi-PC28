@@ -1,0 +1,30 @@
+{
+  "name": "JSON Datasource",
+  "Status": 0,
+  "Message": "Approved",
+  "datas": {
+    "base": "https://28data.danisty8.com/",
+    "bg": {
+      "base": "https://28data.danisty8.com/bg/",
+      "latest": "https://28data.danisty8.com/bg/latest",
+      "history": "https://28data.danisty8.com/bg/history/",
+      "predict": "https://28data.danisty8.com/bg/predict/"
+    },
+    "btc": {
+      "base": "https://28data.danisty8.com/btc/",
+      "latest": "https://28data.danisty8.com/btc/latest",
+      "history": "https://28data.danisty8.com/btc/history/",
+      "predict": "https://28data.danisty8.com/btc/predict/"
+    },
+    "ca": {
+      "base": "https://28data.danisty8.com/ca/",
+      "latest": "https://28data.danisty8.com/ca/latest",
+      "history": "https://28data.danisty8.com/ca/history/",
+      "predict": "https://28data.danisty8.com/ca/predict/"
+    },
+    "all": {
+      "history": "https://28data.danisty8.com/history/all/",
+      "predict": "https://28data.danisty8.com/predict/all/"
+    }
+  }
+}

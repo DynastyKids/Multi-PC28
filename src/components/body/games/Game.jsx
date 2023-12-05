@@ -10,7 +10,7 @@ function Countdown({ nextDrawAt }) {
     const timer = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(timer);
   }, []);
-  const target = Date.parse(nextDrawAt);
+  const target = typeof nextDrawAt === 'number' ? nextDrawAt * 1000 : NaN;
   if (!nextDrawAt || !Number.isFinite(target)) return <span>时间待定</span>;
   const seconds = Math.max(0, Math.ceil((target - now) / 1000));
   if (!seconds) return <span>开奖中…</span>;
@@ -52,8 +52,8 @@ export default function Game({ game }) {
       <div className="line" />
       <dl className="kai"><dt>{latest.calc} = {latest.result}（{latest.result >= 14 ? '大' : '小'}，{latest.result % 2 ? '单' : '双'}）</dt></dl>
     </div>
-    <Box sx={{ width: '100%' }}><Tabs value={tab} onChange={(_, value) => setTab(value)} textColor="secondary" indicatorColor="secondary" variant="fullWidth" aria-label="数据类型"><Tab label="结果" /><Tab label="走势" /><Tab label="预测" /></Tabs>
-      <Box sx={{ p: 3 }}>{tab === 0 ? <ResultTable data={history} /> : tab === 1 ? <TrendTable data={history} /> : <PredictTable preddata={{ Data: predictions }} histdata={history} />}</Box>
+    <Box sx={{ width: '100%' }}><Tabs value={tab} onChange={(_, value) => setTab(value)} textColor="secondary" indicatorColor="secondary" variant="fullWidth" aria-label="数据类型"><Tab label="结果" /><Tab label="走势" /><Tab label="随机预测" /></Tabs>
+      <Box sx={{ p: 3 }}>{tab === 0 ? <ResultTable data={history} /> : tab === 1 ? <TrendTable data={history} /> : <><p>基于上一期开奖结果的固定种子生成，仅供娱乐，不代表实际预测能力。</p><PredictTable preddata={{ Data: predictions }} histdata={history} /></>}</Box>
     </Box>
   </>;
 }

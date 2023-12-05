@@ -28,7 +28,7 @@ export default function ResultTable(props) {
                             sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
                         >
                             <TableCell component="th" scope="row" align="center">{item.draw}</TableCell>
-                            <TableCell align="center">{item.time.replace('T',' ').replace('+00:00','')}</TableCell>
+                            <TableCell align="center">{item.timeLocal || '时间待定'}</TableCell>
                             <TableCell align="center">{item.calc + " = " + item.result}</TableCell>
                         </TableRow>
                     ))}

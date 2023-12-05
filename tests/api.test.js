@@ -7,11 +7,14 @@ function response() {
 }
 test('returns the latest result and both collections for the requested game', async () => {
   const results = [{ draw: 42 }, { draw: 41 }];
-  const handler = createHandler(async game => { assert.equal(game, 'ca'); return { results, predictions: [{ draw: 43 }] }; });
+  const handler = createHandler(async game => { assert.equal(game, 'ca'); return { results };  });
   const res = response();
   await handler({ method: 'GET', query: { game: 'ca' } }, res);
   assert.equal(res.statusCode, 200);
-  assert.deepEqual(res.body, { latest: results[0], results, predictions: [{ draw: 43 }] });
+  assert.equal(res.body.latest.draw, results[0].draw);
+  assert.deepEqual(res.body.results.map(row => row.draw), results.map(row => row.draw));
+  assert.equal(res.body.latest.timeZone, 'America/Vancouver');
+  assert.equal(res.body.predictions[0].draw, 43);
   assert.equal(res.headers['Cache-Control'], 'no-store');
 });
 test('returns an empty latest result when there are no draws', async () => {

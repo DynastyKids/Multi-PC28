@@ -1,5 +1,6 @@
 import { MongoClient } from 'mongodb';
 import postgres from 'postgres';
+import { createSupabaseReader } from './supabase.js';
 
 let mongoClientPromise;
 let sql;
@@ -23,6 +24,9 @@ export async function getGameData(game) {
     const db = await getMongoDatabase();
     const results = await db.collection('results').find({ game }, { projection: { _id: 0 } }).sort({ draw: -1 }).limit(50).toArray();
     return { results };
+  }
+  if (provider === 'supabase' && (process.env.SUPABASE_URL || process.env.SUPABASE_SECRET_KEY)) {
+    return createSupabaseReader(process.env.SUPABASE_URL, process.env.SUPABASE_SECRET_KEY)(game);
   }
   if (provider === 'supabase' || provider === 'postgres') {
     if (!process.env.DATABASE_URL) throw new Error('Missing PostgreSQL configuration');

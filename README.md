@@ -8,7 +8,7 @@ React 前端与 Node.js 只读 API，支持 MongoDB 和 PostgreSQL / Supabase。
 
 使用 Node.js 24，复制 `.env.example` 为 `.env`。MongoDB 配置 `DB_PROVIDER=mongodb`、`mongouri` 和 `mongodatabase`；PostgreSQL 配置 `DB_PROVIDER=postgres` 及 `DATABASE_URL`；Supabase 可配置 `DB_PROVIDER=supabase` 和 `SUPABASE_URL`、`SUPABASE_SECRET_KEY`，或使用 `DATABASE_URL`。数据库初始化请执行 [database/schema.sql](database/schema.sql)。运行 `npm install` 和 `npm run dev`；生产环境运行 `npm run build` 后 `npm start`；测试使用 `npm test`。
 
-`GET /api/:game` 返回最新 50 条结果，`time` 和 `nextDrawAt` 为 Unix 秒数，`timeLocal` 和 `timeZone` 提供当地时间和时区；28 类还包含固定种子随机预测。`results` 以 `(game, draw)` 唯一标识，完整号码保存在 `numbers`。现有前端仍展示加拿大、北京和比特币三个 28 页面；页面采集器另覆盖 11 个网站上可见彩种，包含 28、PK10、时时彩和六合彩。网站未提供的北京 28 不会被采集。
+`GET /api/:game` 返回最新 50 条结果，`time` 和 `nextDrawAt` 为 Unix 秒数，`timeLocal` 和 `timeZone` 提供当地时间和时区；28 类还包含固定种子随机预测。`results` 以 `(game, draw)` 唯一标识，完整号码保存在 `numbers`。单页面应用按 28、PK10、时时彩和六合彩分组展示全部 12 个彩种；采集器覆盖数据源提供的 11 个彩种。网站未提供的北京 28 保留入口但不会被采集。
 
 [Python/README.md](Python/README.md) 说明 PostgreSQL、MongoDB 和 MySQL 5.6 同步脚本、数据库准备及运行。MySQL 暂不用于 Node API。采集器需要独立定时任务或常驻进程，Vercel 普通 Node Function 不会自动运行它。项目包含 Vercel 构建配置；部署时需配置所选 Node 数据源的环境变量。
 
@@ -20,7 +20,7 @@ React frontend and read-only Node.js API using MongoDB or PostgreSQL / Supabase.
 
 Use Node.js 24, copy `.env.example` to `.env`, and configure MongoDB with `DB_PROVIDER=mongodb`, `mongouri`, `mongodatabase`, PostgreSQL with `DB_PROVIDER=postgres` and `DATABASE_URL`, or Supabase with `DB_PROVIDER=supabase` and either `SUPABASE_URL` plus `SUPABASE_SECRET_KEY` or `DATABASE_URL`. Initialize PostgreSQL using [database/schema.sql](database/schema.sql). Run `npm install` and `npm run dev`; production uses `npm run build` and `npm start`. Run `npm test` for tests.
 
-`GET /api/:game` returns up to 50 results with Unix-second `time` / `nextDrawAt` plus local-display `timeLocal` / `timeZone`, and deterministic random predictions for PC28 games. Results are unique by `(game, draw)` and preserve complete numbers in `numbers`. The existing frontend still displays the original three 28 pages. The importer covers 11 games visible on the source site across 28, PK10, SSC and Mark Six; Beijing 28 is not present there and is not imported.
+`GET /api/:game` returns up to 50 results with Unix-second `time` / `nextDrawAt` plus local-display `timeLocal` / `timeZone`, and deterministic random predictions for PC28 games. Results are unique by `(game, draw)` and preserve complete numbers in `numbers`. The single-page frontend groups all 12 games into 28, PK10, SSC and Mark Six. The importer covers the 11 games visible on the source site; Beijing 28 remains available in the interface but is not imported.
 
 See [Python/README.md](Python/README.md) for the PostgreSQL, MongoDB and MySQL 5.6 importers and configuration. MySQL is not currently a Node API data source. Run synchronization separately on a schedule or as a persistent process; Vercel Functions do not automatically run it. The repository includes Vercel build configuration; set the chosen Node database environment variables in the deployment.
 
